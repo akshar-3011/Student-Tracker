@@ -9,4 +9,4 @@
  * This file IS committed to git — it just holds your public API URL.
  * Never put secrets or API keys here.
  */
-window.ENV_API_BASE = "https://your-app.railway.app";
+window.ENV_API_BASE = "https://student-tracker-production-5068.up.railway.app";
