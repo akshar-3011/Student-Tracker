@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marks — Student Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">ST</div><span>Student Tracker</span></div>
+    <div class="sidebar-section">Navigation</div>
+    <nav></nav>
+    <div class="sidebar-footer">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Checking...</span>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Marks</h1>
+        <p class="page-sub">Record and track student grades — <span id="total-entries">0</span> entries</p>
+      </div>
+    </header>
+
+    <!-- Add form -->
+    <div class="form-card">
+      <h3>Add Mark Entry</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student *</label>
+          <select class="form-control" id="input-student">
+            <option value="">— Select student —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Subject *</label>
+          <input class="form-control" id="input-subject" placeholder="e.g. Physics">
+        </div>
+        <div class="form-group">
+          <label>Exam Type</label>
+          <select class="form-control" id="input-exam-type">
+            <option value="General">General</option>
+            <option value="Midterm">Midterm</option>
+            <option value="Final">Final</option>
+            <option value="Quiz">Quiz</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Lab">Lab</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Marks Obtained *</label>
+          <input class="form-control" id="input-marks" type="number" min="0" placeholder="e.g. 78">
+        </div>
+        <div class="form-group">
+          <label>Maximum Marks</label>
+          <input class="form-control" id="input-max-marks" type="number" min="1" placeholder="100">
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input class="form-control" id="input-date" type="date">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" id="btn-add">+ Add Mark</button>
+        <span class="form-error" id="form-error"></span>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <select class="form-control" id="filter-student" style="flex:2">
+        <option value="">All Students</option>
+      </select>
+      <select class="form-control" id="filter-exam">
+        <option value="">All Exam Types</option>
+        <option>General</option><option>Midterm</option><option>Final</option>
+        <option>Quiz</option><option>Assignment</option><option>Lab</option>
+      </select>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="stats-strip" id="stats-strip" style="display:none">
+      <div class="strip-item"><span class="strip-label">Average</span><span class="strip-value" id="strip-avg">—</span></div>
+      <div class="strip-item"><span class="strip-label">Highest</span><span class="strip-value" id="strip-high">—</span></div>
+      <div class="strip-item"><span class="strip-label">Lowest</span><span class="strip-value" id="strip-low">—</span></div>
+      <div class="strip-item"><span class="strip-label">Entries</span><span class="strip-value" id="strip-count">—</span></div>
+    </div>
+
+    <div id="marks-list" class="item-list">
+      <div class="loading">Loading marks…</div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/env.js"></script>
+  <script src="js/api.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/marks.js"></script>
+</body>
+</html>

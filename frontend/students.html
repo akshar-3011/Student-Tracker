@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students — Student Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">ST</div><span>Student Tracker</span></div>
+    <div class="sidebar-section">Navigation</div>
+    <nav></nav>
+    <div class="sidebar-footer">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Checking...</span>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Students</h1>
+        <p class="page-sub">Manage enrolled students — <span id="total-count">0</span> total</p>
+      </div>
+      <button class="btn-primary" id="btn-open-add">+ Add Student</button>
+    </header>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <input class="form-control" id="search-input" placeholder="Search name, email, course…" style="flex:2">
+      <input class="form-control" id="filter-year"   type="number" placeholder="Year" min="1" max="6" style="width:90px">
+      <input class="form-control" id="filter-course" placeholder="Course filter">
+      <button class="btn-secondary" id="btn-clear-filter">Clear</button>
+    </div>
+
+    <div id="student-list" class="item-list">
+      <div class="loading">Loading students…</div>
+    </div>
+  </main>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Add Student</span>
+      <button class="modal-close" id="btn-modal-close">✕</button>
+    </div>
+    <input type="hidden" id="edit-id">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input class="form-control" id="f-name" placeholder="e.g. Arjun Sharma">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input class="form-control" id="f-email" type="email" placeholder="student@example.com">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Phone</label>
+        <input class="form-control" id="f-phone" placeholder="+91 9876543210">
+      </div>
+      <div class="form-group">
+        <label>Course *</label>
+        <input class="form-control" id="f-course" placeholder="e.g. Computer Science">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Year (1–6) *</label>
+        <input class="form-control" id="f-year" type="number" min="1" max="6" value="1">
+      </div>
+      <div class="form-group">
+        <label>Semester</label>
+        <input class="form-control" id="f-semester" placeholder="e.g. 3">
+      </div>
+      <div class="form-group">
+        <label>Enrolled Date</label>
+        <input class="form-control" id="f-enrolled" type="date">
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:0.75rem">
+      <label>Subjects (comma-separated)</label>
+      <input class="form-control" id="f-subjects" placeholder="Math, Physics, Chemistry">
+    </div>
+    <div class="form-group" style="margin-bottom:1rem">
+      <label>Notes</label>
+      <input class="form-control" id="f-notes" placeholder="Optional notes">
+    </div>
+    <div class="form-error" id="modal-error"></div>
+    <div class="form-actions">
+      <button class="btn-primary" id="btn-save">Save</button>
+      <button class="btn-secondary" id="btn-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/env.js"></script>
+  <script src="js/api.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/students.js"></script>
+</body>
+</html>

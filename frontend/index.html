@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">ST</div>
+        <span>Student Tracker</span>
+      </div>
+      <div class="sidebar-section">Navigation</div>
+      <nav>
+        <a href="index.html"      class="nav-item active"><span class="nav-icon">🏠</span><span>Home</span></a>
+        <a href="dashboard.html"  class="nav-item"><span class="nav-icon">📈</span><span>Dashboard</span></a>
+        <a href="students.html"   class="nav-item"><span class="nav-icon">👤</span><span>Students</span></a>
+        <a href="marks.html"      class="nav-item"><span class="nav-icon">📊</span><span>Marks</span></a>
+        <a href="planner.html"    class="nav-item"><span class="nav-icon">📋</span><span>Planner</span></a>
+        <a href="attendance.html" class="nav-item"><span class="nav-icon">✅</span><span>Attendance</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Checking...</span>
+      </div>
+    </aside>
+    <main class="main landing-page">
+      <div class="landing-content">
+        <div class="logo-mark landing-logo">ST</div>
+        <h1 class="landing-title">Student Tracker</h1>
+        <p class="landing-sub">
+          Your academic command centre.<br>
+          Built from scratch in C — raw sockets, no frameworks.
+        </p>
+        <a href="dashboard.html" class="btn-primary" style="font-size:1rem;padding:0.8rem 2.5rem">
+          Open Dashboard →
+        </a>
+        <div class="quick-links">
+          <a href="students.html"   class="quick-link">👤 Students</a>
+          <a href="marks.html"      class="quick-link">📊 Marks</a>
+          <a href="planner.html"    class="quick-link">📋 Planner</a>
+          <a href="attendance.html" class="quick-link">✅ Attendance</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/env.js"></script>
+  <script src="js/api.js"></script>
+  <script>initStatus();</script>
+</body>
+</html>

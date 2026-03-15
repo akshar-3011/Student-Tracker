@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance — Student Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">ST</div><span>Student Tracker</span></div>
+    <div class="sidebar-section">Navigation</div>
+    <nav></nav>
+    <div class="sidebar-footer">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Checking...</span>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Attendance</h1>
+        <p class="page-sub">Track student presence — <span id="total-att">0</span> records</p>
+      </div>
+    </header>
+
+    <!-- Add form -->
+    <div class="form-card">
+      <h3>Mark Attendance</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student *</label>
+          <select class="form-control" id="input-student">
+            <option value="">— Select student —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Subject *</label>
+          <input class="form-control" id="input-subject" placeholder="e.g. Physics">
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input class="form-control" id="input-date" type="date">
+        </div>
+        <div class="form-group">
+          <label>Status *</label>
+          <select class="form-control" id="input-status">
+            <option value="present">Present</option>
+            <option value="absent">Absent</option>
+            <option value="late">Late</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" id="btn-add">+ Mark Attendance</button>
+        <span class="form-error" id="form-error"></span>
+      </div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="stats-strip" id="stats-strip" style="display:none">
+      <div class="strip-item"><span class="strip-label">Present</span><span class="strip-value att-present" id="strip-present">0</span></div>
+      <div class="strip-item"><span class="strip-label">Absent</span><span class="strip-value att-absent"  id="strip-absent">0</span></div>
+      <div class="strip-item"><span class="strip-label">Late</span><span class="strip-value att-late"    id="strip-late">0</span></div>
+      <div class="strip-item"><span class="strip-label">Attendance %</span><span class="strip-value" id="strip-rate">—</span></div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <select class="form-control" id="filter-student">
+        <option value="">All Students</option>
+      </select>
+      <input class="form-control" id="filter-subject" placeholder="Filter by subject">
+      <input class="form-control" id="filter-from" type="date" title="From date">
+      <input class="form-control" id="filter-to"   type="date" title="To date">
+      <button class="btn-secondary" id="btn-clear">Clear</button>
+    </div>
+
+    <div id="att-list" class="item-list">
+      <div class="loading">Loading attendance…</div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/env.js"></script>
+  <script src="js/api.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/attendance.js"></script>
+</body>
+</html>

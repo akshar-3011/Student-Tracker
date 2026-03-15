@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner — Student Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">ST</div><span>Student Tracker</span></div>
+    <div class="sidebar-section">Navigation</div>
+    <nav></nav>
+    <div class="sidebar-footer">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Checking...</span>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Study Planner</h1>
+        <p class="page-sub"><span id="total-count">0</span> tasks · <span id="done-count">0</span> done · <span id="pending-count">0</span> pending</p>
+      </div>
+    </header>
+
+    <!-- Add form -->
+    <div class="form-card">
+      <h3>Add Task</h3>
+      <div class="form-row">
+        <div class="form-group" style="flex:2">
+          <label>Task Title *</label>
+          <input class="form-control" id="input-title" placeholder="e.g. Complete Chapter 5 exercises">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input class="form-control" id="input-subject" placeholder="e.g. Physics">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Deadline</label>
+          <input class="form-control" id="input-deadline" type="date">
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select class="form-control" id="input-priority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Student (optional)</label>
+          <select class="form-control" id="input-student">
+            <option value="0">— Global task —</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" id="btn-add">+ Add Task</button>
+        <span class="form-error" id="form-error"></span>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div style="display:flex;gap:0.75rem;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="pending">Pending</button>
+        <button class="filter-tab" data-filter="completed">Completed</button>
+      </div>
+      <select class="form-control" id="filter-priority" style="width:140px">
+        <option value="">All Priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+    </div>
+
+    <div id="task-list" class="item-list">
+      <div class="loading">Loading tasks…</div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/env.js"></script>
+  <script src="js/api.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/planner.js"></script>
+</body>
+</html>

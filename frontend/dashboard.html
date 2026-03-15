@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Student Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">ST</div><span>Student Tracker</span></div>
+    <div class="sidebar-section">Navigation</div>
+    <nav></nav>
+    <div class="sidebar-footer">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Checking...</span>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub">Academic performance at a glance</p>
+      </div>
+      <button class="btn-secondary" id="btn-refresh">↻ Refresh</button>
+    </header>
+
+    <!-- Stat cards -->
+    <div class="stat-grid">
+      <div class="stat-card blue">
+        <div class="stat-label">Total Students</div>
+        <div class="stat-value" id="d-students">—</div>
+        <div class="stat-sub" id="d-active-students"></div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Tasks Done</div>
+        <div class="stat-value" id="d-completed">—</div>
+        <div class="stat-sub" id="d-task-rate"></div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="stat-label">Pending Tasks</div>
+        <div class="stat-value" id="d-pending">—</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label">Overall Average</div>
+        <div class="stat-value" id="d-avg">—</div>
+        <div class="stat-sub" id="d-marks-entries"></div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-label">Attendance Rate</div>
+        <div class="stat-value" id="d-att-rate">—</div>
+        <div class="stat-sub" id="d-att-total"></div>
+      </div>
+    </div>
+
+    <!-- Row: task completion + alert -->
+    <div class="dash-row">
+      <div class="panel">
+        <div class="panel-title">Task Completion</div>
+        <div class="progress-wrap">
+          <div class="progress-bg">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+        <div style="font-size:0.8rem;color:var(--text-muted)" id="progress-detail">Loading...</div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">⚠ Academic Alert</div>
+        <div class="alert-box" id="alert-box">
+          <div class="alert-subject" id="alert-subject">—</div>
+          <div id="alert-msg" style="font-size:0.82rem;color:var(--text-muted);margin-top:0.25rem">Lowest average subject</div>
+          <div class="alert-score" id="alert-score"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row: grade dist + best subject -->
+    <div class="dash-row">
+      <div class="panel">
+        <div class="panel-title">Grade Distribution</div>
+        <div class="grade-dist" id="grade-dist">
+          <div class="loading">Loading...</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">🏆 Best Subject</div>
+        <div id="best-box" style="padding:0.5rem 0">
+          <div id="best-subject" style="font-size:1.1rem;font-weight:600;color:var(--green)">—</div>
+          <div id="best-score" style="font-size:0.82rem;color:var(--text-muted);margin-top:0.3rem;font-family:var(--font-mono)"></div>
+        </div>
+        <div style="margin-top:0.75rem">
+          <div class="panel-title" style="margin-bottom:0.5rem">Attendance Summary</div>
+          <div style="display:flex;gap:1rem;font-size:0.82rem;font-family:var(--font-mono)">
+            <span class="att-present" id="att-present">✓ — present</span>
+            <span class="att-absent"  id="att-absent">✗ — absent</span>
+            <span class="att-late"    id="att-late">~ — late</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subject breakdown -->
+    <div class="panel" style="margin-top:1rem">
+      <div class="panel-title">Marks by Subject</div>
+      <div id="subj-breakdown"><div class="loading">Loading...</div></div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="js/env.js"></script>
+  <script src="js/api.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

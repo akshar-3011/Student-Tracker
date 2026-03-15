@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "student_id": 1,
+    "subject": "Math",
+    "exam_type": "Midterm",
+    "date": "2024-10-15",
+    "marks": 85,
+    "max_marks": 100
+  },
+  {
+    "id": 2,
+    "student_id": 1,
+    "subject": "Physics",
+    "exam_type": "Midterm",
+    "date": "2024-10-16",
+    "marks": 72,
+    "max_marks": 100
+  },
+  {
+    "id": 3,
+    "student_id": 2,
+    "subject": "Networks",
+    "exam_type": "Final",
+    "date": "2024-11-20",
+    "marks": 91,
+    "max_marks": 100
+  },
+  {
+    "id": 4,
+    "student_id": 2,
+    "subject": "Databases",
+    "exam_type": "Final",
+    "date": "2024-11-21",
+    "marks": 68,
+    "max_marks": 100
+  },
+  {
+    "id": 5,
+    "student_id": 3,
+    "subject": "Math",
+    "exam_type": "Quiz",
+    "date": "2024-09-10",
+    "marks": 45,
+    "max_marks": 100
+  },
+  {
+    "id": 6,
+    "student_id": 3,
+    "subject": "Physics",
+    "exam_type": "Quiz",
+    "date": "2024-09-11",
+    "marks": 58,
+    "max_marks": 100
+  },
+  {
+    "id": 7,
+    "student_id": 1,
+    "subject": "DSA",
+    "exam_type": "Assignment",
+    "date": "2024-10-01",
+    "marks": 93,
+    "max_marks": 100
+  }
+]

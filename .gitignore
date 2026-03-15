@@ -1,0 +1,15 @@
+# Build output
+backend/build/
+*.o
+*.dSYM
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# Temporary data files (never commit .tmp files)
+data/*.tmp
+
+# Local environment overrides — add your own env files here if needed
+.env
+.env.local
